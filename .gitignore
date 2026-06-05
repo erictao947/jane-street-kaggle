@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large data files (use Git LFS for .pkl)
+*.parquet
+*.feather
+*.h5
+*.hdf5
+
+# Logs (verbose, not useful in git)
+logs/
+
+# Temp / editor
+*.swp
+*.swo
+.idea/
+.vscode/
