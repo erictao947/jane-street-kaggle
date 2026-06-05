@@ -1,15 +1,24 @@
 #!/bin/bash
 cd ~/Documents/Claude/jane-street-final
 
-echo "=== Staging all files ==="
-git add .
-
-echo "=== Committing (if anything new) ==="
-git commit -m "Add project files: scripts, models, docs, plots, data" 2>/dev/null || echo "(nothing new to commit)"
+echo "=== Current commit log ==="
+git log --oneline
 
 echo ""
-echo "=== Pushing to GitHub (skipping host key check) ==="
-GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=no" git push -u origin main
+echo "=== Uncommitted files ==="
+git status --short
+
+echo ""
+echo "=== Staging any remaining files ==="
+git add .
+git commit -m "Add all project files" 2>/dev/null || echo "(nothing new to commit)"
+
+echo ""
+echo "=== Switching to HTTPS remote ==="
+git remote set-url origin https://github.com/erictao947/jane-street-kaggle.git
+
+echo "=== Pushing via HTTPS ==="
+git push -u origin main
 
 echo ""
 echo "======================================="
